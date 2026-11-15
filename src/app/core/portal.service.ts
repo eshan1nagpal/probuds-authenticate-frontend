@@ -34,7 +34,7 @@ export class PortalService {
       ).pipe(
         tap(({ ticket }) => {
           if (popup.closed || !/^[A-Za-z0-9_-]{43}$/.test(ticket)) throw new Error('Launch unavailable');
-          // Post only the one-use capability. The backend supplies downstream credentials.
+          // Post only the one-use capability. The backend selects the configured handoff (authorization code or legacy POST).
           const form = popup.document.createElement('form');
           form.method = 'POST';
           form.action = new URL(this.api.url(API_PATHS.moduleLaunch), this.document.baseURI).href;
