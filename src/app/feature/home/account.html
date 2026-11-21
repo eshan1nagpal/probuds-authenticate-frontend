@@ -29,7 +29,7 @@
       } @else {
       <section class="applications-panel" aria-labelledby="applications-title">
         <div class="module-section-heading">
-          <div><span class="eyebrow">E-COMPLIANCE SUITE</span>
+          <div><span class="eyebrow">GRC SUITE</span>
             <h2 id="applications-title">My applications</h2>
           </div>
           <span class="launch-hint"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Opens in a new
@@ -41,8 +41,8 @@
           @for (module of portal()!.modules; track module.id) {
           <button type="button" class="module-card" (click)="launch(module)" [disabled]="opening() !== null"
             [attr.aria-label]="'Open ' + module.name + ' in a new tab'">
-            <span class="module-card-top"><span class="module-code">{{ module.id }}</span><i
-                class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+            <!-- <span class="module-card-top"><span class="module-code">{{ module.id }}</span><i
+                class="bi bi-arrow-up-right" aria-hidden="true"></i></span> -->
             <span class="module-logo"><img [src]="'assets/images/modules/' + module.logo" alt="" width="96"
                 height="112"></span>
             <span class="module-name">{{ module.name }}</span>

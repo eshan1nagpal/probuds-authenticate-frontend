@@ -26,7 +26,7 @@ export class PortalService {
       const popup = this.document.defaultView?.open('about:blank', '_blank');
       if (!popup) throw new PopupBlockedError();
       popup.opener = null;
-      popup.document.title = 'Opening application | e-Compliance';
+      popup.document.title = 'Opening application | GRC';
       popup.document.body.textContent = 'Opening your application…';
       let submitted = false;
       return this.http.post<{ ticket: string }>(

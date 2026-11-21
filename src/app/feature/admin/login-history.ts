@@ -6,10 +6,11 @@ import { catchError, combineLatest, defer, finalize, of, startWith, Subject, swi
 import { AdminService, adminError } from '../../core/admin.service';
 import { AdminFilters, Page, HistoryRow } from '../../shared/models/admin';
 import { AdminPager } from './admin-pager';
+import { UserIdAutocomplete } from '../../shared/user-id-autocomplete';
 import { expiryDisplay } from '../../core/expiry-display';
 
 @Component({
-  selector: 'app-login-history', imports: [ReactiveFormsModule, AdminPager], changeDetection: ChangeDetectionStrategy.OnPush,
+  selector: 'app-login-history', imports: [ReactiveFormsModule, AdminPager, UserIdAutocomplete], changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './login-history.html', styleUrl: './admin-shared.css'
 })
 export class LoginHistory {
@@ -32,7 +33,7 @@ export class LoginHistory {
     })), takeUntilDestroyed(this.destroy)).subscribe(result => this.result.set(result));
   }
   search(): void { const filters = this.form.getRawValue(); this.navigate({ username: filters.username.trim(), name: filters.name.trim() }, 0, this.size()); }
-  clear(): void { this.navigate({ username: '', name: '' }, 0, 10); }
+  clear(): void { this.form.reset({ username: '', name: '' }); this.navigate({ username: '', name: '' }, 0, 10); }
   pagination(event: { page: number; size: number }): void { this.navigate(this.filters(), event.page, event.size); }
   private navigate(filters: AdminFilters, page: number, size: number): void {
     void this.router.navigate([], { relativeTo: this.route, queryParams: { ...filters, page, size } });

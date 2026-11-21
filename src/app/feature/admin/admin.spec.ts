@@ -111,6 +111,32 @@ describe('admin forms and request contracts', () => {
     fixture.componentInstance.selected.set(['ROLE_LCM']); fixture.componentInstance.save();
     const request = http.expectOne('/api/admin/users/alice/roles'); expect(request.request.body).toEqual({ version: 3, roles: ['ROLE_LCM'] }); request.flush({ ...alice, version: 4, roles: ['ROLE_LCM'] });
   });
+  for (const screen of [Users, LoginHistory]) {
+    it(`uses suggestions without applying filters until Search in ${screen.name}`, () => {
+      vi.useFakeTimers();
+      try {
+        const fixture = TestBed.createComponent<Users | LoginHistory>(screen);
+        http.expectOne(request => request.url === (screen === Users ? '/api/admin/users' : '/api/admin/login-history'))
+          .flush({ items: [], total: 0, page: 0, size: 10 });
+        fixture.detectChanges();
+        const input: HTMLInputElement = fixture.nativeElement.querySelector('#filter-id');
+        input.dispatchEvent(new Event('focus')); input.value = 'ali'; input.dispatchEvent(new Event('input'));
+        vi.advanceTimersByTime(350);
+        const lookup = http.expectOne(request => request.url === '/api/admin/user-suggestions');
+        expect(lookup.request.params.get('search')).toBe('ali');
+        expect(lookup.request.headers.get('Authorization')).toBe('Bearer admin-token');
+        lookup.flush([{ username: 'alicia', name: 'Alicia' }]); fixture.detectChanges();
+        (fixture.nativeElement.querySelector('[role=option]') as HTMLButtonElement).click(); fixture.detectChanges();
+        expect(fixture.componentInstance.form.controls.username.value).toBe('alicia');
+        expect(TestBed.inject(Router).navigate).not.toHaveBeenCalled();
+        fixture.componentInstance.search();
+        expect(TestBed.inject(Router).navigate).toHaveBeenCalledWith([], expect.objectContaining({ queryParams: { username: 'alicia', name: 'Ali', page: 0, size: 10 } }));
+        fixture.componentInstance.clear(); fixture.detectChanges();
+        expect(fixture.componentInstance.form.getRawValue()).toEqual({ username: '', name: '' });
+        expect(fixture.nativeElement.querySelector('[role=listbox]')).toBeNull();
+      } finally { vi.useRealTimers(); }
+    });
+  }
   it('exports all users without pagination or search parameters', () => {
     const fixture = TestBed.createComponent(Users);
     const list = http.expectOne(request => request.url === '/api/admin/users'); expect(list.request.params.get('username')).toBe('alice');

@@ -4,17 +4,17 @@ import { authGuard } from './core/auth.guard';
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'account' },
-  { path: 'login', title: 'Sign in | e-Compliance',
+  { path: 'login', title: 'Sign in | GRC',
     loadComponent: () => import('./feature/auth/login').then(module => module.Login) },
-  { path: 'password/change', title: 'Change password | e-Compliance',
+  { path: 'password/change', title: 'Change password | GRC',
     loadComponent: () => import('./feature/auth/change-password').then(module => module.ChangePassword) },
-  { path: 'forgot-password', title: 'Forgot password | e-Compliance',
+  { path: 'forgot-password', title: 'Forgot password | GRC',
     loadComponent: () => import('./feature/auth/forgot-password').then(module => module.ForgotPassword) },
-  { path: 'password/reset', title: 'Reset password | e-Compliance',
+  { path: 'password/reset', title: 'Reset password | GRC',
     loadComponent: () => import('./feature/auth/reset-password').then(module => module.ResetPassword) },
-  { path: 'account', title: 'My account | e-Compliance', canActivate: [authGuard],
+  { path: 'account', title: 'My account | GRC', canActivate: [authGuard],
     loadComponent: () => import('./feature/home/account').then(module => module.Account) },
-  { path: 'admin', title: 'Admin Task | e-Compliance', canActivate: [adminGuard], canActivateChild: [adminGuard],
+  { path: 'admin', title: 'Admin Task | GRC', canActivate: [adminGuard], canActivateChild: [adminGuard],
     loadComponent: () => import('./feature/admin/admin').then(module => module.Admin), children: [
       { path: '', pathMatch: 'full', redirectTo: 'users' },
       { path: 'users', loadComponent: () => import('./feature/admin/users').then(module => module.Users) },

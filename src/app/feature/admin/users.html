@@ -11,8 +11,7 @@
   <h2 class="filter-title" id="filter-title">Search filters</h2>
   <form [formGroup]="form" (ngSubmit)="search()" class="filter-body">
     <div class="filter-grid">
-      <div><label for="filter-id" class="field-label">User ID</label><input id="filter-id"
-          class="form-control admin-input" formControlName="username" maxlength="50" placeholder="Enter exact user ID">
+      <div><label for="filter-id" class="field-label">User ID</label><app-user-id-autocomplete inputId="filter-id" [control]="form.controls.username" />
       </div>
       <div><label for="filter-name" class="field-label">Name</label><input id="filter-name"
           class="form-control admin-input" formControlName="name" maxlength="100"

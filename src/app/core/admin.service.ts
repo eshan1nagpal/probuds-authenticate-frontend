@@ -6,7 +6,7 @@ import { map, Observable, tap } from 'rxjs';
 import { API_PATHS, AuthApi } from './api';
 import { SessionStore } from './session-store';
 import { AutoDismissMessage } from './auto-dismiss-message';
-import { AdminFilters, CreateUser, HistoryRow, Page, RoleOption, UpdateUser, UserDetail, UserRow } from '../shared/models/admin';
+import { AdminFilters, CreateUser, HistoryRow, Page, RoleOption, UpdateUser, UserDetail, UserRow, UserSuggestion } from '../shared/models/admin';
 
 export function adminError(error: unknown): string {
   if (error instanceof HttpErrorResponse && error.error && typeof error.error.message === 'string') return error.error.message;
@@ -39,6 +39,9 @@ export class AdminService {
   }
   history(filters: AdminFilters, page: number, size: number): Observable<Page<HistoryRow>> {
     return this.http.get<Page<HistoryRow>>(this.url('/login-history'), { params: this.params(filters, page, size) });
+  }
+  suggestions(search: string): Observable<UserSuggestion[]> {
+    return this.http.get<UserSuggestion[]>(this.url('/user-suggestions'), { params: new HttpParams().set('search', search) });
   }
   user(id: string): Observable<UserDetail> { return this.http.get<UserDetail>(this.url('/users/' + encodeURIComponent(id))); }
   roles(): Observable<RoleOption[]> {

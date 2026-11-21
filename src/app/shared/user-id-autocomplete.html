@@ -1,0 +1,23 @@
+<div class="user-id-autocomplete">
+  <input [id]="inputId()" class="form-control user-id-input" [formControl]="control()" maxlength="50"
+    placeholder="Type at least 3 characters" autocomplete="off" autocapitalize="none" spellcheck="false"
+    role="combobox" aria-autocomplete="list" aria-haspopup="listbox"
+    [attr.aria-expanded]="open()" [attr.aria-controls]="open() ? inputId() + '-options' : null"
+    [attr.aria-activedescendant]="open() && active() >= 0 ? inputId() + '-option-' + active() : null"
+    (focus)="focus()" (input)="search($any($event.target).value)" (keydown)="keydown($event)">
+  @if (open()) {
+    <div class="user-id-options" [id]="inputId() + '-options'" role="listbox" aria-label="User suggestions" [attr.aria-busy]="loading()">
+      @if (loading()) { <div class="user-id-status" role="status">Searching users…</div> }
+      @else if (failed()) { <div class="user-id-status" role="status">Unable to load suggestions. You can still enter an exact User ID.</div> }
+      @else {
+        @for (option of options(); track option.username; let index = $index) {
+          <button type="button" class="user-id-option" [class.option-active]="active() === index"
+            [id]="inputId() + '-option-' + index" role="option" [attr.aria-selected]="active() === index" tabindex="-1"
+            (pointerdown)="$event.preventDefault()" (click)="select(option)">
+            {{ option.username }}@if (option.name) { <span> — {{ option.name }}</span> }
+          </button>
+        } @empty { <div class="user-id-status" role="status">No users found</div> }
+      }
+    </div>
+  }
+</div>

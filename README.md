@@ -291,3 +291,17 @@ tests and the production build pass.
 Both Add New User and Roles now share the seven-column desktop role grid, with responsive
 wrapping. Choices follow ADMIN, LCM, FCM, DMS, LEGAL, PHASE, EVENT; other catalogue
 roles remain available afterwards in ID order. Existing role IDs and assignments are unchanged.
+
+
+### Admin User ID autocomplete
+
+Users and Login History share `UserIdAutocomplete` for the User ID filter. Typing three
+trimmed characters starts a 350 ms delayed backend lookup at `/admin/user-suggestions`.
+Editing, clearing, dismissing or leaving the field cancels pending lookups so outdated
+responses cannot replace current suggestions. The dropdown follows the reference admin
+styling and shows User ID/name, loading, empty and recoverable error states. Manual exact
+ID entry still works if suggestions fail. Arrow keys/Enter select, Escape dismisses, and
+outside clicks/focus changes close it. Selecting fills the field without submitting Search.
+Clear resets draft filters even if the route is already unfiltered. Applied filters,
+pagination and download contracts are preserved. Validation: 90 tests and production build
+pass, including both screens' selection/Search/Clear behavior and cancelled HTTP requests.

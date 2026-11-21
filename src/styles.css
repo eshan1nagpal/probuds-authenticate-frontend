@@ -324,15 +324,6 @@ h1 {
   margin-bottom: 24px;
 }
 
-.password-rules .recovery-rules-list {
-  padding-left: 16px;
-  list-style: disc;
-}
-
-.password-rules .recovery-rules-list li {
-  display: list-item;
-}
-
 .password-rules {
   background: #f5f8fc;
   border: 1px solid #e3ebf4;

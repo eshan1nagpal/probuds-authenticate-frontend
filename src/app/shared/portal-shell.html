@@ -1,6 +1,6 @@
 <nav class="app-navbar" aria-label="Main navigation">
-  <a routerLink="/account" class="navbar-brand" aria-label="e-Compliance portal home" (click)="closeMenus()">
-    <img src="assets/images/eComplianceNewLogo.png" alt="e-Compliance Suite" height="72">
+  <a routerLink="/account" class="navbar-brand" aria-label="GRC portal home" (click)="closeMenus()">
+    <img src="assets/images/eComplianceNewLogo.png" alt="GRC Suite" height="72">
   </a>
   <button class="navbar-toggler" type="button" aria-label="Toggle navigation" aria-controls="portal-navigation"
     [attr.aria-expanded]="navigationOpen()" (click)="navigationOpen.set(!navigationOpen())">
@@ -32,4 +32,4 @@
   </div>
 </nav>
 <ng-content />
-<footer class="page-footer">e-Compliance Suite <span aria-hidden="true">·</span> Application portal</footer>
+<footer class="page-footer">GRC Suite <span aria-hidden="true">·</span> Application portal</footer>

@@ -1,0 +1,7 @@
+:host { display: block; }
+.user-id-autocomplete { position: relative; }
+.user-id-input { min-height: 46px; border-radius: 12px; border-color: #d1deee; }
+.user-id-options { position: absolute; z-index: 20; top: calc(100% + .35rem); left: 0; right: 0; max-height: 240px; overflow-y: auto; padding: .35rem; border: 1px solid rgb(28 47 74 / 12%); border-radius: 12px; background: #fff; box-shadow: 0 12px 28px rgb(15 23 42 / 14%); }
+.user-id-option { display: block; width: 100%; padding: .6rem .75rem; border: 0; border-radius: 8px; background: transparent; color: #1c2f4a; text-align: left; overflow-wrap: anywhere; }
+.user-id-option:hover, .user-id-option.option-active { background: #eef6ff; }
+.user-id-status { padding: .6rem .75rem; color: var(--muted, #637487); font-size: .875rem; }

@@ -1,3 +1,4 @@
+export interface UserSuggestion { username: string; name: string | null; }
 export interface AdminFilters { username: string; name: string; }
 export interface Page<T> { items: T[]; total: number; page: number; size: number; }
 export interface RoleOption { id: string; name: string; }

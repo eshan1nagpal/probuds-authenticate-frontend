@@ -9,10 +9,11 @@ import { Notice as NoticeModel } from '../../core/auth.models';
 import { AuthShell } from '../../shared/auth-shell';
 import { Notice } from '../../shared/notice';
 import { PasswordInput } from '../../shared/password-input';
+import { PasswordRules } from '../../shared/password-rules';
 import { matchingPasswords, PASSWORD_PATTERN } from './password.validators';
 
 @Component({
-  selector: 'app-change-password', imports: [ReactiveFormsModule, RouterLink, AuthShell, Notice, PasswordInput],
+  selector: 'app-change-password', imports: [ReactiveFormsModule, RouterLink, AuthShell, Notice, PasswordInput, PasswordRules],
   changeDetection: ChangeDetectionStrategy.OnPush, templateUrl: './change-password.html',
 })
 export class ChangePassword {
@@ -28,14 +29,6 @@ export class ChangePassword {
     newPassword: ['', [Validators.required, Validators.maxLength(1024), Validators.pattern(PASSWORD_PATTERN)]],
     confirmPassword: ['', [Validators.required, Validators.maxLength(1024)]],
   }, { validators: matchingPasswords });
-
-  readonly rules = [
-    { label: 'At least 8 characters', matches: (value: string) => [...value].length >= 8 },
-    { label: 'One uppercase letter (A–Z)', matches: (value: string) => /[A-Z]/.test(value) },
-    { label: 'One lowercase letter (a–z)', matches: (value: string) => /[a-z]/.test(value) },
-    { label: 'One number (0–9)', matches: (value: string) => /[0-9]/.test(value) },
-    { label: 'One special character: ! @ # $ % ^ &', matches: (value: string) => /[!@#$%^&]/.test(value) },
-  ];
 
   submit(): void {
     if (this.busy()) return;

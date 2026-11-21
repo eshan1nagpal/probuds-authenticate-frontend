@@ -9,10 +9,11 @@ import { Notice as NoticeModel } from '../../core/auth.models';
 import { AuthShell } from '../../shared/auth-shell';
 import { Notice } from '../../shared/notice';
 import { PasswordInput } from '../../shared/password-input';
+import { PasswordRules } from '../../shared/password-rules';
 import { matchingPasswords, PASSWORD_PATTERN } from './password.validators';
 
 @Component({
-  selector: 'app-reset-password', imports: [ReactiveFormsModule, RouterLink, AuthShell, Notice, PasswordInput],
+  selector: 'app-reset-password', imports: [ReactiveFormsModule, RouterLink, AuthShell, Notice, PasswordInput, PasswordRules],
   changeDetection: ChangeDetectionStrategy.OnPush, templateUrl: './reset-password.html',
 })
 export class ResetPassword {
