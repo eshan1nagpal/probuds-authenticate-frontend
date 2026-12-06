@@ -6,7 +6,11 @@
     "start": "ng serve --host 127.0.0.1 --port 4201",
     "build": "ng build",
     "build:dev": "ng build --configuration development",
-    "test": "ng test --watch=false"
+    "test": "ng test --watch=false",
+    "build:demo": "ng build --configuration demo",
+    "start:demo": "ng serve --configuration demo --host 127.0.0.1 --port 4201",
+    "build:gpilprod": "ng build --configuration gpilprod",
+    "start:gpilprod": "ng serve --configuration gpilprod --host 127.0.0.1 --port 4201"
   },
   "prettier": {
     "printWidth": 100,

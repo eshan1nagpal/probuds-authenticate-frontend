@@ -305,3 +305,33 @@ outside clicks/focus changes close it. Selecting fills the field without submitt
 Clear resets draft filters even if the route is already unfiltered. Applied filters,
 pagination and download contracts are preserved. Validation: 90 tests and production build
 pass, including both screens' selection/Search/Clear behavior and cancelled HTTP requests.
+
+
+### Demo environment at `/Authenticate/`
+
+Build: `npm run build:demo` (equivalent to `ng build --configuration demo`). Deploy the
+contents of `dist/probuds-authenticate-frontend/browser/` under the case-sensitive
+`/Authenticate/` path. The built HTML uses `<base href="/Authenticate/">`; hash routes,
+logos and other relative assets resolve under that prefix, e.g. `/Authenticate/#/login`.
+
+Local preview: `npm run start:demo`, then open `http://127.0.0.1:4201/Authenticate/`.
+The demo serve target uses `proxy.demo.conf.json` to forward `/authenticate-api/**` to
+`http://localhost:9002` without rewriting the backend context path. The backend must
+already be running to use APIs; the preview does not start or change the backend.
+
+`src/environments/environment.demo.ts` sets the API base to `/authenticate-api`. For a
+hosted demo, configure that same-origin path to reach the intended backend, or update
+this demo environment's API base before building. Angular's development proxy is not
+included in the deployed build. Production/development configurations remain unchanged.
+If reset emails are used in demo, configure the backend reset link separately to the
+actual deployed URL ending in `/Authenticate/#/password/reset`.
+
+
+### GPIL production environment
+
+`gpilprod` initially copies the demo settings, including `/Authenticate/` as the base path
+and the same API URL. Build with `npm run build:gpilprod` or preview with
+`npm run start:gpilprod`. Update `src/environments/environment.gpilprod.ts` for its API URL,
+`angular.json` → `build.configurations.gpilprod.baseHref` for a different deployment path,
+and `proxy.gpilprod.conf.json` for local preview proxy settings. These files/configurations
+are separate from demo so subsequent GPIL changes do not alter demo.

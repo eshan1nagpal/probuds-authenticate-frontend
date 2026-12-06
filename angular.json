@@ -65,6 +65,50 @@
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
+            },
+            "demo": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kB",
+                  "maximumError": "1MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "8kB",
+                  "maximumError": "12kB"
+                }
+              ],
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.demo.ts"
+                }
+              ],
+              "outputHashing": "all",
+              "baseHref": "/Authenticate/"
+            },
+            "gpilprod": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kB",
+                  "maximumError": "1MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "8kB",
+                  "maximumError": "12kB"
+                }
+              ],
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.gpilprod.ts"
+                }
+              ],
+              "outputHashing": "all",
+              "baseHref": "/Authenticate/"
             }
           },
           "defaultConfiguration": "production"
@@ -80,6 +124,16 @@
             },
             "development": {
               "buildTarget": "probuds-authenticate-frontend:build:development"
+            },
+            "demo": {
+              "buildTarget": "probuds-authenticate-frontend:build:demo",
+              "servePath": "/Authenticate/",
+              "proxyConfig": "proxy.demo.conf.json"
+            },
+            "gpilprod": {
+              "buildTarget": "probuds-authenticate-frontend:build:gpilprod",
+              "servePath": "/Authenticate/",
+              "proxyConfig": "proxy.gpilprod.conf.json"
             }
           },
           "defaultConfiguration": "development"
